@@ -1,0 +1,1066 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ProSave</name>
+    </assembly>
+    <members>
+        <member name="T:ProTools.Saver.GameLoader">
+            <summary>
+            A MonoBehaviour that declares game load through ProSaver, and also declares LateInitialize for the scene.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.GameLoader.loadDataWhen">
+            <summary>
+            Determines the conditions when a load should be attempted from the drive / server. If Not Yet Attempted is default
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.GameLoader.lateInitialization">
+            <summary>
+            Determines if LateInitialize should be declared
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.GameLoader.CanHost">
+            <summary>
+            Determines whether or not this class can host initialization, late initialization, save/load and other ProSaver operations. True by default.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.GameLoader.Awake">
+            <summary>
+            Subscribes to when initialiation finished with a function that loads data and/or starts late initialization depending on settings.
+            </summary>
+        </member>
+        <member name="T:ProTools.Saver.ProMonoBehaviour">
+            <summary>
+            A class that inherits from MonoBehaviour and implements the IHostable, ILateIntialized and ISaveable interfaces.
+            This class also subscribes to initialization and late initialization by default, but has to be added to save.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.canHost">
+            <summary>
+            Determines whether or not this class can host initialization, late initialization, save/load and other ProSaver operations. True by default.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.CanHost">
+            <summary>
+            Determines whether or not this class can host initialization, late initialization, save/load and other ProSaver operations. True by default.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.includeInInitialization">
+            <summary>
+            Determines whether or not this class should be added to initialization. True by default.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.IncludeInInitialization">
+            <summary>
+            Determines whether or not this class should be added to initialization. True by default.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.initializationWeight">
+            <summary>
+            Determine the order in which a particular object should be called during initialization. Lower numbers occur first.
+            It is best practice to have intialiation weight set with negative numbers, but to call game load on initalization weight of 0.
+            Is -1 by default.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.InitializationWeight">
+            <summary>
+            Determine the order in which a particular object should be called during initialization. Lower numbers occur first.
+            It is best practice to have intialiation weight set with negative numbers, but to call game load on initalization weight of 0.
+            Is -1 by default.   
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.includeInLateInitialization">
+            <summary>
+            Determines whether or not this class should be added to late initialization. True by default.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.IncludeInLateInitialization">
+            <summary>
+            Determines whether or not this class should be added to late initialization. True by default.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.lateInitializationWeight">
+            <summary>
+            Determines the order in which a particular object should be called during late initialization. Lower numbers occur first
+            It is best practice to have LateInitialize weight set to a number greater than 0.
+            Is 1 by default
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.LateInitializationWeight">
+            <summary>
+            Determines the order in which a particular object should be called during late initialization. Lower numbers occur first
+            It is best practice to have LateInitialize weight set to a number greater than 0.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.saveGameWeight">
+            <summary>
+            Determines the order in which a particular object is saved during saving. Lower numbers occur first.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.SaveGameWeight">
+            <summary>
+            Determines the order in which a particular object is saved during saving. Lower numbers occur first.
+            </summary>
+            <value></value>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.loadGameWeight">
+            <summary>
+            Determines the order in which a particular object is loaded during loading. Lower numbers occur first.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.LoadGameWeight">
+            <summary>
+            Determines the order in which a particular object is loaded during loading. Lower numbers occur first.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.callCompleteScenePrep">
+            <summary>
+            Determines whether or not this class should call the CompleteScenePrep() function.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.CallCompleteScenePrep">
+            <summary>
+            Determines whether or not this class should call the CompleteScenePrep() function.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProMonoBehaviour.addToSave">
+            <summary>
+            Determines whether or not this class should be added to the save.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProMonoBehaviour.AddToSave">
+            <summary>
+            Determines whether or not this class should be added to the save.
+            </summary>
+            <value></value>
+        </member>
+        <member name="M:ProTools.Saver.ProMonoBehaviour.Awake">
+            <summary>
+            Adds this to initialization if CallInitialize == true, to LateInitialize is CallLateInitialize == true, to Save and Load if 
+            AddToSave == true, and to CompleteScenePrep if CallCompleteScenePrep == true.
+            Also, declares Initialization if not already declared. 
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProMonoBehaviour.Initialize">
+            <summary>
+            The function that is called during initialization. Use this to set up your games state before data is loaded from the drive or server.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProMonoBehaviour.LateInitialize">
+            <summary>
+            The function that is called during late initialization. Use this to set up your games state after data is loaded from the drive or server.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProMonoBehaviour.CompleteScenePrep">
+            <summary>
+            This function is called when all scene initialization and late initializations are completed. 
+            Note that all classes that implement this call it on the same frame, so be wary of throttling.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProMonoBehaviour.OnDestroy">
+            <summary>
+            Removes this from initialization, late initialization and save, if still included
+            </summary>
+        </member>
+        <member name="T:ProTools.Saver.ProSaveMonoBehaviour`1">
+            <summary>
+            A class that can be set as a singleton and is effective at saving and loading data. A good class to use for managing game data.
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.Data">
+            <summary>
+            The global instance for this singleton implementation
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.MyInstance">
+            <summary>
+            The specific instance of the object. When implimenting write MyInstance => this;
+            </summary>
+            <value></value>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.makeSingleton">
+            <summary>
+            If true sets this as a singleton.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.destroyOnLoad">
+            <summary>
+            Determines if and when this object will be destroyed after new scenes are loaded.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.scenesToDestoryOn">
+            <summary>
+            The scenes which, when loaded, will cause this object to be destroyed. This is only relevant when DestoryOnLoadOptions is set to DestroyOnSpecificLoads.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.canHost">
+            <summary>
+            Determines the conditions when a load should be attempted from the drive / server.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.CanHost">
+            <summary>
+            Determines the conditions when a load should be attempted from the drive / server.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.includeInInitialization">
+            <summary>
+            Determines whether or not this class should be added to initialization.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.IncludeInInitialization">
+            <summary>
+            Determines whether or not this class should be added to initialization.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.initializationWeight">
+            <summary>
+            Determines the order in which a particular object should be called during initialization. Lower numbers occur first.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.InitializationWeight">
+            <summary>
+            Determines the order in which a particular object should be called during initialization. Lower numbers occur first.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.includeInLateInitialization">
+            <summary>
+            Determines whether or not this class should be added to late initialization.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.IncludeInLateInitialization">
+            <summary>
+            Determines whether or not this class should be added to late initialization.
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "F:ProTools.Saver.ProSaveMonoBehaviour`1.lateInitializationWeight" -->
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.LateInitializationWeight">
+            <summary>
+            Determines the order in which a particular object should be called during late initialization. 
+            Lower numbers occur first. It is best practice to have LateInitialize weight set to a number greater than 0.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.saveGameWeight">
+            <summary>
+            Determines the order in which a particular object is saved during saving. Lower numbers occur first.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.SaveGameWeight">
+            <summary>
+            Determines the order in which a particular object is saved during saving. Lower numbers occur first.
+            </summary>
+            <value></value>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.loadGameWeight">
+            <summary>
+            Determines the order in which a particular object is loaded during loading. Lower numbers occur first.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.LoadGameWeight">
+            <summary>
+            Determines the order in which a particular object is loaded during loading. Lower numbers occur first.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.callCompleteScenePrep">
+            <summary>
+            Determines whether or not this class should call the CompleteScenePrep() function.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.CallCompleteScenePrep">
+            <summary>
+            Determines whether or not this class should call the CompleteScenePrep() function.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.ProSaveMonoBehaviour`1.addToSave">
+            <summary>
+            Determines whether or not this class should be added to the save.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaveMonoBehaviour`1.AddToSave">
+            <summary>
+            Determines whether or not this class should be added to the save.
+            </summary>
+            <value></value>
+        </member>
+        <member name="M:ProTools.Saver.ProSaveMonoBehaviour`1.Awake">
+            <summary>
+            Sets this object as a singleton if makeSingleton == true.
+            Sets this object to not be destoyed on load, or destorys it, depeneding on what destroyOnLoad is set to.
+            Adds this to initialization if CallInitialize == true, to LateInitialize if CallLateInitialize == true, to Save and Load if 
+            AddToSave == true, and to CompleteScenePrep if CallCompleteScenePrep == true.
+            Also, declares Initialization if not already declared. 
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaveMonoBehaviour`1.Initialize">
+            <summary>
+            The function that is called during initialization. Use this to set up your games state before data is loaded from the drive or server.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaveMonoBehaviour`1.LateInitialize">
+            <summary>
+            The function that is called during LateInitialize. Use this to set up your games state after data is loaded from the drive or server.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaveMonoBehaviour`1.CompleteScenePrep">
+            <summary>
+            This function is called when all scene initialization and LateInitializations are completed. 
+            Note that all classes that implement this call it on the same frame, so be wary of throttling.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaveMonoBehaviour`1.OnDestroy">
+            <summary>
+            Removes this from initialization, LateInitialization and save, if still included.
+            </summary>
+        </member>
+        <member name="T:ProTools.Saver.ProSaver">
+            <summary>
+            A static proxy for the Saver, Initializer and LateInitializer classes. Using this class is the easiest way to, manage scene initialization and to 
+            save and load your game.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.CoroutineHost">
+            <summary>
+            This is the MonoBehaviour that all ProSaver coroutines run on. Coroutines are used in initialization, late initialization, saving and loading.
+            </summary>
+            <value></value>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenSaveStarts">
+            <summary>
+            Called when the game starts saving.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenSaveFinished">
+            <summary>
+            Called when the game has completed a save.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenLoadStarts">
+            <summary>
+            Called when the game starts loading.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenLoadFinished">
+            <summary>
+            Called when the game has finished loading.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenEncodingStarts">
+            <summary>
+            Called when the game starts encoding.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenEncodingFinished">
+            <summary>
+            Called when the game has completed encoding. 
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenDecodingStarts">
+            <summary>
+            Called when the game starts decoding. 
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenDecodingFinished">
+            <summary>
+            Called when the game has finsihed decoding. 
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.Saver">
+            <summary>
+            The class that manages saving and loading your game. 
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.SerializerType">
+            <summary>
+            Changing this changes the save files format.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.EncoderType">
+            <summary>
+            The type of encoding used when encoding
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.SaverPather">
+            <summary>
+            Contains the paths to where the game and encryption keys are saved. Additionally, you can change the save file number, to 
+            add or alter game save slots.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.SaveUpdateThreshold">
+            <summary>
+            The number of things that are saved within 1 update loop. 
+            The greater the number the faster the save but the greater the tendency for the game to freeze during saving.  
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.LoadUpdateThreshold">
+            <summary>
+            The number of things that are loaded within 1 update loop.
+            The greater the number the faster the load but the greater the tendency for the game to freeze during loading.  
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.Encrypt">
+            <summary>
+            Set true if you wish to encrypt data when saving or encoding, or if you need to decrypt data when loading.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.LoadAttempted">
+            <summary>
+            True if a load has been attempted since the game booted.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.LoadSuccessful">
+            <summary>
+            True if data has been loaded since the game started.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.EncodedData">
+            <summary>
+            When data is encoded it can be found here.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.EncryptedAndEncodedData">
+            <summary>
+            Return encoded and encrypted data.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.AddToSave(ProTools.SaveCore.ISaveable)">
+            <summary>
+            Pass an ISaveable through this class to add it to the list of things to be saved. 
+            </summary>
+            <param name="saveable"></param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.RemoveFromSave(ProTools.SaveCore.ISaveable)">
+            <summary>
+            Remove an ISaveable from the list of things to be saved.
+            </summary>
+            <param name="saveable">The ISaveable being removed</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.SaveIncludes(ProTools.SaveCore.ISaveable)">
+            <summary>
+            Checks if the ISaveable is already added to save.
+            </summary>
+            <param name="saveable">The ISaveable being checked.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.SaveGame">
+            <summary>
+            Call this function to start a game save.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.SaveGame(UnityEngine.MonoBehaviour)">
+            <summary>
+            Call this function to start a game save.
+            </summary>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.LoadGame">
+            <summary>
+            Call this function to start a game load.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.LoadGame(UnityEngine.MonoBehaviour)">
+            <summary>
+            Call this function to start a game load.
+            </summary>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.EncodeGame">
+            <summary>
+            Encodes the games data. When the process is finished the data can be retrieved in EncodedData or, if encrypted, in EncryptedAndEncodedData.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.EncodeGame(UnityEngine.MonoBehaviour)">
+            <summary>
+            Encodes the games data. When the process is finished the data can be retrieved in EncodedData or, if encrypted, in EncryptedAndEncodedData.
+            </summary>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.DecodeData(System.Byte[],System.Byte[],System.Byte[])">
+            <summary>
+            Decodes game data and applies it to game state.
+            </summary>
+            <param name="rawData">The data that is decoded</param>
+            <param name="key">The decryption key. Pass null if decryption not necessary.</param>
+            <param name="iv">The decryption iv. Pass null iv decryption not necessary.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.DecodeData(UnityEngine.MonoBehaviour,System.Byte[],System.Byte[],System.Byte[])">
+            <summary>
+            Decodes game data and applies it to game state
+            </summary>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+            <param name="rawData">The data that is decoded</param>
+            <param name="key">The decryption key. Pass null if decryption not necessary.</param>
+            <param name="iv">The decryption iv. Pass null iv decryption not necessary.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.ClearSaveData">
+            <summary>
+            Clears the data from RAM, but does not wipe data from drive.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.DeleteGameData">
+            <summary>
+            Deletes the game data.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenInitializationFinished">
+            <summary>
+            Called when initialization finishes.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.InitializationDeclared">
+            <summary>
+            Is true if scene initialization has been declared at any point since the scene has loaded.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.InitializationThreshold">
+            <summary>
+            The number of IInitializables that have Initialize() called in one Update loop of the initialization process. 
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.InitializationPercentage">
+            <summary>
+            The amount of the initialization that has been completed. Is 0 if inititlization is not occurring.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.AddToInitialization(ProTools.Initialization.IInitializable)">
+            <summary>
+            Add an IInitializable to initialization.
+            </summary>
+            <param name="sceneLoadable"></param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.RemoveFromInitialization(ProTools.Initialization.IInitializable)">
+            <summary>
+            Remove an IInitializable from initialization.
+            </summary>
+            <param name="sceneLoadable"></param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.InitializationIncludes(ProTools.Initialization.IInitializable)">
+            <summary>
+            Checks if an IInitializable has been added to initialization. 
+            </summary>
+            <param name="initializable"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.DeclareInitialization">
+            <summary>
+            Starts the initialization process.
+            </summary>
+            <param name="mono">The MonoBehaviour needed to start the process.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.DeclareInitialization(UnityEngine.MonoBehaviour)">
+            <summary>
+            Starts the initialization process.
+            </summary>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="E:ProTools.Saver.ProSaver.WhenLateInitializationFinished">
+            <summary>
+            Called when late initialization finishes.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.StartLateInitializationAfterLoad">
+            <summary>
+            Ensures that LateInitialization will be called as soon as loading data is finished
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.StartLateInitializationAfterLoad(UnityEngine.MonoBehaviour)">
+            <summary>
+            Ensures that LateInitialization will be called as soon as loading data is finished
+            </summary>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.StartLateInitializationAfterLoad(ProTools.Saver.Saver)">
+            <summary>
+            Ensures that LateInitialization will be called as soon as loading data is finished
+            </summary>
+            <param name="saver">The saver whose load finishing will start late initialization</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.StartLateInitializationAfterLoad(ProTools.Saver.Saver,UnityEngine.MonoBehaviour)">
+            <summary>
+            Ensures that LateInitialization will be called as soon as loading data is finished
+            </summary>
+            <param name="saver">The saver whose load finishing will start late initialization</param>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.StartLateInitializationNow">
+            <summary>
+            Starts late initialization instantly.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.StartLateInitializationNow(UnityEngine.MonoBehaviour)">
+            <summary>
+            Starts late initialization instantly
+            </summary>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.FinishScenePrepNow">
+            <summary>
+            Instantly ends scene preparation, skipping late initialization. 
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.SkipLateInitializationAfterLoad">
+            <summary>
+            Ensures that late initialization will not be called after data is loaded, but instead scene prep will just end.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.SkipLateInitializationAfterLoad(UnityEngine.MonoBehaviour)">
+            <summary>
+            Ensures that Late Initialization will not be called after data is loaded, but instead scene prep will end
+            </summary>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.SkipLateInitializationAfterLoad(ProTools.Saver.Saver)">
+            <summary>
+            Ensures that Late Initialization will not be called after data is loaded, but instead scene prep will end
+            </summary>
+            <param name="saver">The saver whose load finishing will finish sceneprep</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.SkipLateInitializationAfterLoad(ProTools.Saver.Saver,UnityEngine.MonoBehaviour)">
+            <summary>
+            Ensures that Late Initialization will not be called after data is loaded, but instead scene prep will end
+            </summary>
+            <param name="saver">The saver whose load finishing will finish sceneprep</param>
+            <param name="host">Sets ProSavers CoroutineHost, which hosts Initialization, Save, Load and LateInitialization Coroutines.</param>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.LateInitializationDeclared">
+            <summary>  
+            Returns true if late initialization is declared. Note, that being "declared" is not the same as running.
+            LateInitialization starts on the frame in which loading data from drive or server is completed, not at the moment it is declared.
+            </summary>  
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.LateInitializationThreshold">
+            <summary>  
+            This returns the amount of ILateInitializables that have their function LateInitialization() called in a single Update loop durring late initalization. 
+            The greater the number the faster the late initialization but the greater the tendency for the game to freeze during late initialization.
+            </summary>  
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.LateInitializationPercentage">
+            <summary>  
+            Returns the percentage of the late initialization that has been completed and returns 0 when late initialization is not occurring.
+            </summary>  
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.AddToLateInitialization(ProTools.Initialization.ILateInitializable)">
+            <summary>  
+            Used to add an ILateInitializableable to the LateInitalization.
+            <param name="lateInitializable">The object added to the load.</param>
+            </summary>  
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.RemoveFromLateInitialization(ProTools.Initialization.ILateInitializable)">
+            <summary>  
+            Used to remove an ILateInitializable from the late initialization. 
+            <param name="lateInitializable">The object removed from the load.</param>
+            </summary>  
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.LateInitializationIncludes(ProTools.Initialization.ILateInitializable)">
+            <summary>
+            Checks if an ILateInitializable has been added to late initialization.
+            </summary>
+            <param name="lateInitializable"></param>
+            <returns></returns>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.ScenePrepFinished">
+            <summary>
+            Returns true if initialization, late initialization and complete scene prep have finished, false otherwise
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.ProSaver.SceneReadyPercentage">
+            <summary>
+            The percentage of the scenes preparation that is completed.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.AddToCompleteScenePrep(UnityEngine.Object,System.Action)">
+            <summary>
+            Add an action to the collection of actions invoked on CompleteScenePrep().
+            </summary>
+            <param name="obj">The unity object whose method is being added</param>
+            <param name="WhenScenePrepComplete">The method the object would have called</param>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.SubscribedToCompleteScenePrep(UnityEngine.Object)">
+            <summary>
+            Checks if an object has been added to CompleteSecenPrep.
+            </summary>
+            <param name="obj">The object being checked</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Saver.ProSaver.RemoveFromCompleteScenePrep(UnityEngine.Object)">
+            <summary>
+            Removes an object and any action it is supposed to invoke on CompleteScenePrep from having that object's action invoked on CompleteScenePrep.
+            </summary>
+            <param name="obj">The object being removed</param>
+        </member>
+        <member name="T:ProTools.Saver.SaveDeliminator">
+            <summary>
+            The deliminators used to divide up data when encoded or saved. There is little reason to bother changing anything in this class 
+            unless there is a very particular requirement for how data is written for your game.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.PrefixHasher">
+            <summary>
+            Divides prefix from suffix in save file. Also used by binary serializer in verification.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.PrexfixElementDeliminator">
+            <summary>
+            Divides prefix entries from each other in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.SaveableIdDeliminator">
+            <summary>
+            Used to divide elements within a saveable's id in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.VariableIndexDeliminator">
+            <summary>
+            Used to divide varId from index number in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.CollectionFractionDeliminator">
+            <summary>
+            Used to help determine the collection fraction point for encoding long collections in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.PrefixVariableNameIndexDeliminator">
+            <summary>
+            Used to divide name and index in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.UnityObjectClassNameDeliminator">
+            <summary>
+            Used to divide a unity object name from a class name in a varId in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.KeyValueDeliminator">
+            <summary>
+            Used to divide the key from the value when encoding dictionaries in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.CollectionEntryDeliminator">
+            <summary>
+            Used to divide one entry from another when encoding arrays, lists and dictionaries in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.CollectionEntryOfEntryDeliminator">
+            <summary>
+            Used to divide one entry from another when encoding array of arrays, and list of lists in save file.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.VectorDeliminator">
+            <summary>
+            Used to divide entries for vectors and other complex default object types in save files.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.IndicesAndDataDeliminator">
+            <summary>
+            Used to divide index numbers from data when encoding in save files.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.DataEntryDeliminator">
+            <summary>
+            Used to divide data entries from each other in save files.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.NullValue">
+            <summary>
+            Used to encode null values for null entries in save files.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveDeliminator.EmptyValue">
+            <summary>
+            Used to encode empty values for empty entries in save files.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SaveMeAttribute.FieldId">
+            <summary>
+            This is used to identify the field for the purpose of saving and loading its data.
+            No two fields in the same class can have the same FieldId. 
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.FilePath">
+            <summary>
+            The path to the directory in which your game is saved. Default is Application.persistentDataPath.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.FileName">
+            <summary>
+            The game saves file name. Default is Application.productName.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.FileExtension">
+            <summary>
+            The game saves file extension. Default is ".game".
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.SaveFileNum">
+            <summary>
+            The games saves file number. Change this number to allow for multiple saves of your game. Note, that this applies Mathf.Abs(value)
+            to any value you pass, so that this number can not be negative.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.FullSaveFileName">
+            <summary>
+            The full name of the save game file. (FileName + SaveFileNum + FileExtension).
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.FullSaveFilePath">
+            <summary>
+            The full path to save files. code => Path.Combine(FilePath, FullName).
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.EncryptionKeyPath">
+            <summary>
+            The path to the directory where your game save's encryption key is located. Default is Application.persistentDataPath.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.EncryptionKeyFileName">
+            <summary>
+             The encryption key's file name. Default is Application.productName + "EncKey".
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.EncryptionKeyFileExtension">
+            <summary>
+            The encryption keys file extension. Default is ".enky".
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.FullEncryptionKeyFileName">
+            <summary>
+            The full name of the encryption key file. (EncryptionKeyFileName  + EncyrptionKeyFileExtension).
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.SavePather.FullEncryptionKeyFilePath">
+            <summary>
+            The full path to load the saves encryption key. Path.Combine(EncryptionKeyPath, FullEncryptionKeyFileName).
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Saver.SavePather.FilePathExists">
+            <summary>
+            Returns true if a save is found at the save games file path, and false if none is found.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Saver.SavePather.EncryptionKeyPathExists">
+            <summary>
+            Returns true is an encryption key is found at encryption keys file path, and false if none is found.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:ProTools.Saver.Saver">
+            <summary>
+            This class manages saving and loading.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenSaveStarts">
+            <summary>
+            An action called when the game starts saving.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenSaveFinished">
+            <summary>
+            An action called when the game finishes saving. 
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenLoadStarts">
+            <summary>
+            An action called when the game starts loading.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenLoadFinished">
+            <summary>
+            An action called when the game finishes loading.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenEncodingStarts">
+            <summary>
+            An action called when the game starts encoding.
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenEncodingFinished">
+            <summary>
+            An action called when the game completes encoding. 
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenDecodingStarts">
+            <summary>
+            An action called when the game starts decoding. 
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenDecodingFinished">
+            <summary>
+            An action called when the game finishes decoding. 
+            </summary>
+        </member>
+        <member name="E:ProTools.Saver.Saver.WhenLateIntializationTriggered">
+            <summary>
+            An action called when late initialization starts.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.Saver.SerializerType">
+            <summary>
+            Changing this changes the save files format. Additionally you can select an encryption option to encrypt your games save data.
+            </summary>
+            <value></value>
+        </member>
+        <member name="P:ProTools.Saver.Saver.SavePather">
+            <summary>
+            Contains the paths to where the game and encryption keys are saved. Additionally, contains the save file number for specific saves.  
+            Altering this can used to add or alter game save slots.
+            </summary>
+            <value></value>
+        </member>
+        <member name="F:ProTools.Saver.Saver.SaveUpdateThreshold">
+            <summary>
+            The number of things that are saved within 1 update loop. 
+            The greater the number the faster the save but the greater the tendency for the game to freeze durring saving.  
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.Saver.LoadUpdateThreshold">
+            <summary>
+            The number of things that are loaded within 1 update loop. 
+            The greater the number the faster the load but the greater the tendency for the game to freeze durring loading.  
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.Saver.LoadAttempted">
+            <summary>
+            Returns true if a game load has beed attempted since the game booted.
+            </summary>
+        </member>
+        <member name="F:ProTools.Saver.Saver.DataLoaded">
+            <summary>
+            Return true if data has been loaded since the game started.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.Saver.EcondedData">
+            <summary>
+            Data encoded by Encoder of currently Selected EncoderType is placed here. Make sure you have called EncodeGame(mono, false), or this will be null. Additionally, if you encrypted while encoding get data from EncrypedAndEncodedData instead.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.Saver.EncryptedAndEncodedData">
+            <summary>
+            Data encrypted and encoded by Encoder of currently selected EncoderType is placed here. Make sure you have called EncodeGame(mono, true) and that Encrypt == true, or this will be null. byte[0][] is data, byte[1[] is key and byte[2][] is iv.
+            </summary>
+        </member>
+        <member name="P:ProTools.Saver.Saver.Encrypt">
+            <summary>
+            If true encrypts data before saving or encoding and attempts to decrypt data when loading or decoding.
+            </summary>
+            <value></value>
+        </member>
+        <member name="M:ProTools.Saver.Saver.#ctor">
+            <summary>
+            Creates a saver with default save/load file paths and default save deliminators
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.Saver.#ctor(ProTools.SaveCore.ISaveDeliminator)">
+            <summary>
+            Create a saver with default save/load file paths but passes a save deliminators
+            </summary>
+            <param name="deliminators">The specified save deliminators</param>
+        </member>
+        <member name="M:ProTools.Saver.Saver.#ctor(ProTools.SaveCore.ISavePather)">
+            <summary>
+            Create a saver with custom save/load file paths but defualt deliminators
+            </summary>
+            <param name="pather"></param>
+        </member>
+        <member name="M:ProTools.Saver.Saver.#ctor(ProTools.SaveCore.ISaveDeliminator,ProTools.SaveCore.ISavePather)">
+            <summary>
+            Create a saver with custom save/load file paths and custom deliminators
+            </summary>
+            <param name="deliminators"></param>
+            <param name="pather"></param>
+        </member>
+        <member name="M:ProTools.Saver.Saver.AddToSave(ProTools.SaveCore.ISaveable)">
+            <summary>
+            Pass an ISaveable through this class to add it to the list of things to be saved. 
+            </summary>
+            <param name="saveable">The ISaveable being added</param>
+        </member>
+        <member name="M:ProTools.Saver.Saver.RemoveFromSave(ProTools.SaveCore.ISaveable)">
+            <summary>
+            Remove an ISaveable from the list of things to be saved.
+            </summary>
+            <param name="saveable">The ISaveable being removed</param>
+        </member>
+        <member name="M:ProTools.Saver.Saver.SaveIncludes(ProTools.SaveCore.ISaveable)">
+            <summary>
+            Checks if the ISaveable is already added to save
+            </summary>
+            <param name="saveable">The ISaveable being checked.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Saver.Saver.SaveGame(UnityEngine.MonoBehaviour)">
+            <summary>
+            Call this function to start a game save.
+            </summary>
+            <param name="host">The Monobehaviour the save process runs on.</param>
+        </member>
+        <member name="M:ProTools.Saver.Saver.LoadGame(UnityEngine.MonoBehaviour)">
+            <summary>
+            Call this function to start a game load.
+            </summary>
+            <param name="host">The Monohebaviour the load process runs on.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Saver.Saver.DeleteGameData">
+            <summary>
+            Deletes the game data.
+            </summary>
+        </member>
+        <member name="M:ProTools.Saver.Saver.EncodeGame(UnityEngine.MonoBehaviour)">
+            <summary>
+            Encodes the games data. When the process is finished the data can be retrieved in EncodedData or, if encrypted, in EncryptedAndEncodedData.
+            </summary>
+            <param name="host">The Monobehaviour the encode process runs on.</param>
+            <param name="encrypt">If true, data is encrypted before being encoded</param>
+        </member>
+        <member name="M:ProTools.Saver.Saver.DecodeGame(UnityEngine.MonoBehaviour,System.Byte[],System.Byte[],System.Byte[])">
+            <summary>
+            Decodes game data and applies it to game state.
+            </summary>
+            <param name="host">The Monobehaviour the decode process runs on.</param>
+            <param name="rawData">The data that is decoded</param>
+            <param name="key">The decryption key. Pass null if decryption not necessary.</param>
+            <param name="iv">The decryption iv. Pass null iv decryption not necessary.</param>
+        </member>
+        <member name="M:ProTools.Saver.Saver.ClearSaveData">
+            <summary>
+            Clears the data from RAM, but does not wipe data from drive.
+            </summary>
+        </member>
+    </members>
+</doc>

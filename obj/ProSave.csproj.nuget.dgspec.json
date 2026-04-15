@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/brendan/Unity/Projects/UnityPackages/DLLS/ProSave-1.1.3/ProSave/ProSave/ProSave/ProSave.csproj": {}
+  },
+  "projects": {
+    "/home/brendan/Unity/Projects/UnityPackages/DLLS/ProSave-1.1.3/ProSave/ProSave/ProSave/ProSave.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/brendan/Unity/Projects/UnityPackages/DLLS/ProSave-1.1.3/ProSave/ProSave/ProSave/ProSave.csproj",
+        "projectName": "ProSave",
+        "projectPath": "/home/brendan/Unity/Projects/UnityPackages/DLLS/ProSave-1.1.3/ProSave/ProSave/ProSave/ProSave.csproj",
+        "packagesPath": "/home/brendan/.nuget/packages/",
+        "outputPath": "/home/brendan/Unity/Projects/UnityPackages/DLLS/ProSave-1.1.3/ProSave/ProSave/ProSave/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/brendan/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net4.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net40": {
+            "targetAlias": "net4.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net40": {
+          "targetAlias": "net4.0",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.2, )",
+              "autoReferenced": true
+            },
+            "Unity3D": {
+              "target": "Package",
+              "version": "[2.1.1, )"
+            },
+            "Unity3D.SDK": {
+              "target": "Package",
+              "version": "[2021.1.14.1, )"
+            },
+            "Unity3D.UnityEngine.UI": {
+              "target": "Package",
+              "version": "[2018.3.5.1, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/snap/dotnet-sdk/253/sdk/6.0.428/RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

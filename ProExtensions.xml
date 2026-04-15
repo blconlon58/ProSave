@@ -1,0 +1,1700 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ProExtensions</name>
+    </assembly>
+    <members>
+        <member name="M:ProTools.Extensions.BoolExtensions.ToChar(System.Boolean)">
+            <summary>
+            b == true ? 't' : 'f';
+            </summary>
+            <param name="b"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.ColorExtensions.ConvertToVector3(UnityEngine.Color)">
+            <summary>
+            Vector3(color.r, color.g, color.b);
+            </summary>
+            <param name="color"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.ColorExtensions.ConvertToVector4(UnityEngine.Color)">
+            <summary>
+            Vector4(color.r, color.g, color.b, color.a);
+            </summary>
+            <param name="color"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.ColorExtensions.ReturnWithAlpha0(UnityEngine.Color)">
+            <summary>
+            Color (color.r, color.g, color.b, 0);
+            </summary>
+            <param name="color"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.ColorExtensions.ReturnWithAlpha1(UnityEngine.Color)">
+            <summary>
+            Color (color.r, color.g, color.b, 1);  
+            </summary>
+            <param name="color"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInChildren``1(UnityEngine.GameObject)">
+            <summary>
+            Search through each child of the gameobject and return the first instance of T found.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInChildren``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search through each child of the gameobject and return the first instance of T found.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is searched before moving on to children.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInDescendants``1(UnityEngine.GameObject)">
+            <summary>
+            Search through each descendant of the gameObject and return the first instance of T found.
+            Descendant include children, children of children and all other objects lower on the branch from children.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInDescendants``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search through each descendant of the gameObject and return the first instance of T found.
+            Descendants include children, children of children and all other objects lower on the branch from children.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is searched before moving on to descendants.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInParent``1(UnityEngine.GameObject)">
+            <summary>
+            Search the parent object for an instance of T.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInParent``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search the parent object for an instance of T.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf">If true, the gameObject itself is searched before moving on to parent.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInAncestors``1(UnityEngine.GameObject)">
+            <summary>
+            Search through each ancestor of the gameObject and return the first instance of T found.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being searched for.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInAncestors``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search through each ancestor of the gameobject and returns the first instance of T found.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is searched before moving on to ancestors.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInSiblings``1(UnityEngine.GameObject)">
+            <summary>
+            Search through each sibling of the gameObject for an instance of T and return the first instance of the object found.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInSiblings``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search through each sibling of the gameobject for an instance of T and return the first instance of the object found.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is searched before moving on to siblings.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInBranch``1(UnityEngine.GameObject)">
+            <summary>
+            Search gameObject, children, parent, siblings, descendants and ancestors, in that order, and return the first instance of T found.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentInTree``1(UnityEngine.GameObject)">
+            <summary>
+            Search gameObject, children, parent, siblings, descendants, ancestors, and all other objects that share a tree with gameObject, in that order, and return the first instance of T found.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInChildren``1(UnityEngine.GameObject)">
+            <summary>
+            Search through each child of gameobject and return an array of all instances of T found.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInChildren``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search through each child of gameobject and return an array of all instances of T found.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is included in the search.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInDescendants``1(UnityEngine.GameObject)">
+            <summary>
+            Search through each descendant of the game object and return an array of all instances of T found.
+            Descendants include children, children of children and all other objects lower on the branch from children.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInDescendants``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search through each descendent of the game object and return an array of all instances of T found.
+            Descendants include children, children of children and all other objects lower on the branch from children.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is included in the search.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInParent``1(UnityEngine.GameObject)">
+            <summary>
+            Search parent and return an array of all instances of T it found.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInParent``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search parent and return an array of all instances of T it found.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is included in the search.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInAncestors``1(UnityEngine.GameObject)">
+            <summary>
+            Search through each ancestor of the gameObject and returns an array of all instances of T found.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInAncestors``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search through each ancestor of the game object and return an array of all instances of T found.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is included in the search.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInSiblings``1(UnityEngine.GameObject)">
+            <summary>
+            Search through each sibling of the object and return an array of all instances of T.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInSiblings``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Search through each sibling of the object and return an array of all instances of T.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> If true, the gameObject itself is included in the search.</param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInBranch``1(UnityEngine.GameObject)">
+            <summary>
+            Search self, children, parent, siblings, descendants and ancestors, in that order, and return an array of all instances of T found.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnComponentsInTree``1(UnityEngine.GameObject)">
+            <summary>
+            Search self, children, parent, siblings, descendants, ancestors, and all other objects that share a tree with gameObject, in that order, and return an array of all instances of T found.
+            </summary>
+            <param name="gameObject"></param>
+            <typeparam name="T">The type being returned.</typeparam>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetComponentEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on the gameObject equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetChildrensComponentEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on a child equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetChildrensComponentEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on a child equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched for a component to set before moving on to children.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetDescendantsComponentEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on a descendant equal to the new value.
+            Descendants include children, children of children and all other objects lower on the branch than children.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetDescendantsComponentEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on a descendant equal to the new value.
+            Descendants include children, children of children and all other objects lower on the branch than children.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched for a component to set before moving on to descendants.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParentsComponentEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on a parent equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParentsComponentEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on a parent equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched for a component to set before moving on to parent.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetAncestorsComponentEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on an ancestor equal to the new value.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetAncestorsComponentEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on an ancestor equal to the new value.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched for a component to set before moving on to ancestors.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetSiblingsComponentEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on a sibling equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetSiblingsComponentEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of a component with type found on a sibling equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched for a component to set before moving on to siblings.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetBranchComponentEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of T found on self, children, parent, siblings, descendants and ancestors, 
+            searched in that order, equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetTreeComponentEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of the first instance of T found in self, children, parent, siblings, descendants and ancestors, 
+            and other objects that share a tree with gameObject, searched in that order, equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetComponentsEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on the gameObject equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetChildrensComponentsEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on any child equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetChildrensComponentsEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on any child equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched for a component to set before moving on to children.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetDescendantsComponentsEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on any descendant equal to the new value.
+            Descendants include children, children of children and all other objects lower on the branch from children.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetDescendantsComponentsEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on any descendant equal to the new value.
+            Descendants include children, children of children and all other objects lower on the branch from children.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched for a component to set before moving on to descendants.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParentsComponentsEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on a parent equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParentsComponentsEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on a parent equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched before moving on to parent.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetAncestorsComponentsEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on a parent equal to the new value.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetAncestorsComponentsEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on a parent equal to the new value.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched before moving on to ancestors.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetSiblingsComponentsEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on a sibling equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetSiblingsComponentsEnabled``1(UnityEngine.GameObject,System.Boolean,System.Boolean)">
+            <summary>
+            Sets the enabled state of all instances of a component with type found on a sibling equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <param name="includeSelf"> If true the gameObject itself is searched before moving on to siblings.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetBranchComponentsEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>        
+            Sets the enabled state of all instances of a component with type found on gameObject, children, parent, siblings, descendants and ancestors, equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetTreeComponentsEnabled``1(UnityEngine.GameObject,System.Boolean)">
+            <summary>        
+            Sets the enabled state of all instances of a component with type found on gameObject, children, parent, siblings, descendants and ancestors, and other objects that share a tree with gameObject, equal to the new value.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="enabled">The value the components enabled state is set to.</param>
+            <typeparam name="T">The type having its enabled state changed.</typeparam>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnChildren(UnityEngine.GameObject)">
+            <summary>
+            Returns an array of all child objects.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnParent(UnityEngine.GameObject)">
+            <summary>
+            Returns objects parent.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnSiblings(UnityEngine.GameObject)">
+            <summary>
+            Returns an array of all siblings.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnSiblings(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Returns an array of all siblings.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> The gameobject itself is included in the returned array.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnDescendants(UnityEngine.GameObject)">
+            <summary>
+             Returns and array of all descendants.
+             Descendants include children, children of children and all other objects lower on the branch from children.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnDescendants(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+             Returns and array of all descendants.
+             Descendants include children, children of children and all other objects lower on the branch from children.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> The gameobject itself is included in the returned array.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnAncestors(UnityEngine.GameObject)">
+            <summary>
+            Returns an array of all ancestors.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch from parent.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnAncestors(UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Returns an array of all ancestors.
+            Ancestors include the parent, the parent's parent and all other objects higher on the branch from parent.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="includeSelf"> The gameobject itself is included in the returned array.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnRootAncestor(UnityEngine.GameObject)">
+            <summary>
+            Returns the root ancestor.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnBranch(UnityEngine.GameObject)">
+            <summary>
+            Returns an array including self, children, parent, siblings, descendants and ancestors.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnTree(UnityEngine.GameObject)">
+            <summary>
+            Returns an array including self, children, parent, siblings, descendants and ancestors, and all other objects that share a tree with gameObject equal to the provided bool value 
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.HasParent(UnityEngine.GameObject)">
+            <summary>
+            Returns true if gameObject has a parent.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.HasChildren(UnityEngine.GameObject)">
+            <summary>
+            Returns true if gameObject has children.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.HasSibling(UnityEngine.GameObject)">
+            <summary>
+            Returns true if gameObject has siblings.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachParent(UnityEngine.GameObject)">
+            <summary>
+            Detaches the parent.
+            </summary>
+            <param name="gameObject"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParent(UnityEngine.GameObject,UnityEngine.Transform)">
+            <summary>
+            Sets the parent.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="parentTransform">The transform of the object set as parent.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParent(UnityEngine.GameObject,UnityEngine.Transform,System.Boolean)">
+            <summary>
+            Sets the parent.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="parentTransform">The transform of the object set as parent.</param>
+            <param name="conserveWorldPosition">If true conserve world position.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParent(UnityEngine.GameObject,UnityEngine.Transform,System.Boolean,System.Int32)">
+            <summary>
+            Sets the parent and then sets gameObject's sibling index.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="parentTransform">The transform of the object set as parent.</param>
+            <param name="conserveWorldPosition">If true conserve world position.</param>
+            <param name="siblingIndex">The index the gameObject is set to.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParent(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Sets the parent.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="parentObject">The object set as parent.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParent(UnityEngine.GameObject,UnityEngine.GameObject,System.Boolean)">
+            <summary>
+            Sets the parent.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="parentObject">The object set as parent.</param>
+            <param name="conserveWorldPosition">If true conserve world position.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetParent(UnityEngine.GameObject,UnityEngine.GameObject,System.Boolean,System.Int32)">
+            <summary>
+            Sets the parent.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="parentObject">The object set as parent.</param>
+            <param name="conserveWorldPosition">If true conserve world position.</param>
+            <param name="siblingIndex">The index the gameObject is set to.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.IsMyParent(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Returns true if the checked object is a parent of gameObject.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="parentObject">The object being checked for being a parent of gameObject.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.IsMyChild(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Returns true if the checked object is a child of gameObject.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="childObject">The object being checked for being a child of gameObject.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.IsMyDescendant(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Returns true if the checked object is a descendant of gameObject.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="descendantObject">The object being checked for being a descendant of gameObject.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.IsMyAncestor(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Returns true if the checked object is an ancestor of gameObject.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="ancenstorObject">The object being checked for being an ancestor of gameObject.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.IsMySibling(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Returns true if the checked object is a siblings of gameObject.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="siblingameObject">The object being checked for being a siblings of gameObject.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.IsMyRootAncestor(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Returns true if the checked object is the root of gameObject.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="rootAncestor">The object being checked for being the root ancestor of gameObject.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.IsMyTreemate(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Returns true if the checked object is on the same tree as gameObject.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="treemate">The object being checked for being a treemate of gameObject.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnChild(UnityEngine.GameObject,System.Int32)">
+            <summary>
+            Returns the child at checked index. If no child is found returns null.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="index">The index of the child returned.</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnChild(UnityEngine.GameObject,System.String)">
+            <summary>
+            Returns the child with name. If no child is found returns null.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="name"> The name of the child returned</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachChild(UnityEngine.GameObject,System.Int32)">
+            <summary>
+            Detaches the child with index.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="index">The index of the child detached.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachChild(UnityEngine.GameObject,System.String)">
+            <summary>
+            Detaches the child with name. 
+            </summary>
+            <param name="gameObject"></param>
+            <param name="name">The name of the child detached.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachChild(UnityEngine.GameObject,UnityEngine.GameObject)">
+            <summary>
+            Detaches the child.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="childObject">The child detached.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachChild(UnityEngine.GameObject,UnityEngine.Transform)">
+            <summary>
+            Detaches the child with transform.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="childTransform">The transfrom of the child detached.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachChildren(UnityEngine.GameObject,System.Int32[])">
+            <summary>
+            Detaches all children with indices.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="indices"> The indices of children detached.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachChildren(UnityEngine.GameObject,System.String[])">
+            <summary>
+            Detaches all children with names.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="names">The names of the children detached.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachChildren(UnityEngine.GameObject,UnityEngine.GameObject[])">
+            <summary>
+            Detaches all children.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="childObjects">The children detached.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachChildren(UnityEngine.GameObject,UnityEngine.Transform[])">
+            detaches all children with passed transforms
+            <summary>
+            Detaches all children with transforms.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="childTransform"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.DetachAllChildren(UnityEngine.GameObject)">
+            <summary>
+            Detaches all of gameObject's children.
+            </summary>
+            <param name="gameObject"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReorderChildrenIndices(UnityEngine.GameObject,UnityEngine.GameObject[])">
+            <summary>
+             Reorders the indices of children so that they match the order of children in array.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="childrenInOrder">The array of children whose indices the children are set to match on gameObject.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.LookAt(UnityEngine.GameObject,UnityEngine.Transform)">
+            <summary>
+            Rotates so the forward point targets current position.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="targetTransform"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.LookAt(UnityEngine.GameObject,UnityEngine.Transform,UnityEngine.Vector3)">
+            <summary>
+            Identical to :  gameObject.transform.LookAt(targetTransform, worldUp);
+            </summary>
+            <param name="gameObject"></param>
+            <param name="targetTransform"></param>
+            <param name="worldUp"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.LookAt(UnityEngine.GameObject,UnityEngine.GameObject)">
+            Rotates the trasform so that forward vector is directed at target's position;
+            <summary>
+            Identical to : gameObject.LookAt(targetGameObject.transform); 
+            </summary>
+            <param name="gameObject"></param>
+            <param name="targetGameObject"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.LookAt(UnityEngine.GameObject,UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Identical to : gameObject.LookAt(targetGameObject.transform, worldUp); 
+            </summary>
+            <param name="gameObject"></param>
+            <param name="targetGameObject"></param>
+            <param name="worldUp"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnChildCount(UnityEngine.GameObject)">
+            <summary>
+            Returns the number of children the gameObject has.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnRotationEulerAngles(UnityEngine.GameObject)">
+            <summary>
+            Return the euler angle of gameObject's rotation.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetRotationEulerAngles(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Sets the gameObject's rotation. 
+            </summary>
+            <param name="gameObject"></param>
+            <param name="newEuler">The new rotation in Euler</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnForward(UnityEngine.GameObject)">
+            <summary>
+            Returns the gameObject's blue axis in world space.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetForward(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Sets the gameObject's forward.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="newEuler">The new forward in Euler</param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.TransformHasChanged(UnityEngine.GameObject)">
+            <summary>
+            Returns true if gameObject's transform changed sense the last time the flag was set false.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.TreeCapacity(UnityEngine.GameObject)">
+            <summary>
+            Returns the gameObject's transform hierarchyCapacity.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.TreeCount(UnityEngine.GameObject)">
+            <summary>
+            Returns the number of objects in the gameObject's tree.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnWorldPosition(UnityEngine.GameObject)">
+            <summary>
+            The world space position of the gameObject.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnLocalRotationEulerAngles(UnityEngine.GameObject)">
+            <summary>
+            The gameObject's rotation in Euler angles relative to the parent's rotation.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetLocalRotationEulerAngles(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Sets the gameObject's rotation in euler angles relative to the parent's rotation.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="newEuler">The new local rotation as a Euler.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnLocalPosition(UnityEngine.GameObject)">
+            <summary>
+            The position of the gameObject's transform relative to the parent's transform.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetLocalPosition(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Sets the position of the gameObject's transform relative to the parent's transform to the new position.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="newPosition">The new position of the gameObjects local position.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnLocalRotation(UnityEngine.GameObject)">
+            <summary>
+            The rotation of the transform relative to the parent's rotation in Quaternion.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetLocalRotation(UnityEngine.GameObject,UnityEngine.Quaternion)">
+            <summary>
+            Sets the rotation of the transform relative to the parent's rotation to the new quaternion.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="quaternion">The new local rotation</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnLocalScale(UnityEngine.GameObject)">
+            <summary>
+            The scale of the gameObject's transform relative to the parent.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetLocalScale(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Sets the local scale of the gameObject's transform relative to the new scale.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="newScale"> The new localScale</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnLocalToWorldMatrix(UnityEngine.GameObject)">
+            <summary>
+            A matrix that transforms the local space to world space.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnScale(UnityEngine.GameObject)">
+            <summary>
+            The gameObject's global scale.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnPosition(UnityEngine.GameObject)">
+            <summary>
+            The gameObject's world position.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetPosition(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Sets the gameObject's world position.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="position"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnRight(UnityEngine.GameObject)">
+            <summary>
+            The gameObject's red axis in world space.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnRotation(UnityEngine.GameObject)">
+            <summary>
+            The gameObject's rotation in world space.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnUp(UnityEngine.GameObject)">
+            <summary>
+            The gameObject's green axis in world space.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnWorldToLocalMatrix(UnityEngine.GameObject)">
+            <summary>
+            Matrix that transforms a point in world space to local space.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.ReturnSiblingIndex(UnityEngine.GameObject)">
+            <summary>
+            Returns the gameObject's sibling index.
+            </summary>
+            <param name="gameObject"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetSiblingIndex(UnityEngine.GameObject,System.Int32)">
+            <summary>
+            Sets the gameObject's sibling index.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="index">The new sibling index of the gameObject.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.InverseTransformDirection(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Transforms a direction from world space to local space.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="direction"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.InverseTransformPoint(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Transforms a position from world space to local space.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="position"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.InverseTransformVector(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Transforms a vector from world space to local space.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="vector"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.Rotate(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Rotates the gameObect.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="eulers">The vector3 used to calculate the new rotation.</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.Rotate(UnityEngine.GameObject,UnityEngine.Vector3,UnityEngine.Space)">
+            <summary>
+            Rotates the gameObect
+            </summary>
+            <param name="gameObject"></param>
+            <param name="eulers">The vector3 used to calculate the new rotation.</param>
+            <param name="relativeTo">What the new rotation is relative to</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.RotateAround(UnityEngine.GameObject,UnityEngine.Vector3,UnityEngine.Vector3,System.Single)">
+            <summary>
+            Rotates the gameObject around an axis, while passing through point by angle.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="point">The pointed passed through.</param>
+            <param name="axis">The axis rotated around.</param>
+            <param name="angle">The degrees of rotation</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetAsFirstSibling(UnityEngine.GameObject)">
+            <summary>
+            Move the gameObject to the top of the parent's child list.
+            </summary>
+            <param name="gameObject"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.SetAsLastSibling(UnityEngine.GameObject)">
+            <summary>
+            Move the gameObject to the bottom of the parent's child list.
+            </summary>
+            <param name="gameObject"></param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.TransformDirection(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Transforms direction from local space to world space.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="direction">The direction transformed</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.TransformVector(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Transforms the vector from local space to world space.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="vector">The vector transformed</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.TransformPoint(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Transforms a point from local space to world space.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="position">The position transformed</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.Translate(UnityEngine.GameObject,UnityEngine.Vector3)">
+            <summary>
+            Moves a gameObject in the direction of and the distance of translation.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="translation">The transflation of the new direction and distance</param>
+        </member>
+        <member name="M:ProTools.Extensions.GameObjectExtensions.Translate(UnityEngine.GameObject,UnityEngine.Vector3,UnityEngine.Space)">
+            <summary>
+            Moves a gameObject in the direction of and the distance of translation.
+            </summary>
+            <param name="gameObject"></param>
+            <param name="translation">The transflation of the new direction and distance</param>
+            <param name="relativeTo">That which the translation is relative to</param>
+        </member>
+        <member name="M:ProTools.Extensions.MonoBehaviourExtensions.FullName(UnityEngine.MonoBehaviour)">
+            <summary>
+            "Class : " + mono.GetType().Name + "; GameObject : " + mono.gameObject.name;
+            </summary>
+            <param name="mono"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.QuaternionExtensions.ConvertToVector4(UnityEngine.Quaternion)">
+            <summary>
+            Vector4(quaternion.x, quaternion.y, quaternion.z, quaternion.w).
+            </summary>
+            <param name="quaternion"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.AverageValues(UnityEngine.Vector2)">
+            <summary>
+             (v.x + v.y) / 2;
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.SumValues(UnityEngine.Vector2)">
+            <summary>
+             v.x + v.y.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.MultiplyValues(UnityEngine.Vector2)">
+            <summary>
+             v.x * v.y.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.DivideValues(UnityEngine.Vector2)">
+            <summary>
+             v.x / v.y.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.SubtractValues(UnityEngine.Vector2)">
+            <summary>
+             v.x - v.y.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.AddToMe(UnityEngine.Vector2,UnityEngine.Vector2)">
+            <summary>
+             Vector2(v1.x + v2.x, v1.y + v2.y).
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.SubtractFromMe(UnityEngine.Vector2,UnityEngine.Vector2)">
+            <summary>
+             Vector2(v1.x - v2.x, v1.y - v2.y).
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.MultiplyMe(UnityEngine.Vector2,UnityEngine.Vector2)">
+            <summary>
+             Vector2(v1.x * v2.x, v1.y * v2.y).
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.DivideMeBy(UnityEngine.Vector2,UnityEngine.Vector2)">
+            <summary>
+             Vector2(v1.x / v2.x, v1.y / v2.y).
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Abs(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Abs(vector2.x), Mathf.Abs(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Acos(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Acos(vector2.x), Mathf.Acos(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Asin(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Asin(vector2.x), Mathf.Asin(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Atan(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Atan(vector2.x), Mathf.Abs(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Ceil(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Ceil(vector2.x), Mathf.Ceil(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Clamp01(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Clamp01(vector2.x), Mathf.Clamp01(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Cos(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Cos(vector2.x), Mathf.Cos(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Exp(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Exp(vector2.x), Mathf.Exp(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Floor(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Floor(vector2.x), Mathf.Floor(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Log10(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Log10(vector2.x), Mathf.Log10(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Max(UnityEngine.Vector2)">
+            <summary>
+             Mathf.Max(vector2.x, vector2.y).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Min(UnityEngine.Vector2)">
+            <summary>
+             Mathf.Min(vector2.x, vector2.y).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Round(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Round(vector2.x), Mathf.Round(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Sign(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Sign(vector2.x), Mathf.Sign(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Sin(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Sin(vector2.x), Mathf.Sin(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Sqrt(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Sqrt(vector2.x), Mathf.Sqrt(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector2Extensions.Tan(UnityEngine.Vector2)">
+            <summary>
+            Vector2(Mathf.Tan(vector2.x), Mathf.Tan(vector2.y)).
+            </summary>
+            <param name="vector2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.AverageValues(UnityEngine.Vector3)">
+            <summary>
+             (v.x + v.y + v.z) / 3
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.SumValues(UnityEngine.Vector3)">
+            <summary>
+             v.x + v.y + v.z
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.MultiplyValues(UnityEngine.Vector3)">
+            <summary>
+             v.x * v.y * v.z
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.DivideValues(UnityEngine.Vector3)">
+            <summary>
+             v.x / v.y / v.z
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.SubtractValues(UnityEngine.Vector3)">
+            <summary>
+             v.x - v.y - v.z
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.AddToMe(UnityEngine.Vector3,UnityEngine.Vector3)">
+            <summary>
+             Vector3(v1.x + v2.x, v1.y + v2.y, v1.z + v2.z)
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.SubtractFromMe(UnityEngine.Vector3,UnityEngine.Vector3)">
+            <summary>
+             Vector3(v1.x - v2.x, v1.y - v2.y, v1.z - v2.z)
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.MultiplyMe(UnityEngine.Vector3,UnityEngine.Vector3)">
+            <summary>
+             Vector3(v1.x * v2.x, v1.y * v2.y, v1.z * v2.z)
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.DivideIntoMe(UnityEngine.Vector3,UnityEngine.Vector3)">
+            <summary>
+             Vector3(v1.x / v2.x, v1.y / v2.y, v1.z / v2.z)
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Abs(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Abs(vector3.x), Mathf.Abs(vector3.y), Mathf.Abs(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Acos(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Acos(vector3.x), Mathf.Acos(vector3.y), Mathf.Acos(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Asin(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Asin(vector3.x), Mathf.Asin(vector3.y), Mathf.Asin(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Atan(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Atan(vector3.x), Mathf.Atan(vector3.y), Mathf.Atan(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Ceil(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Ceil(vector3.x), Mathf.Ceil(vector3.y),  Mathf.Ceil(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Clamp01(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Clamp01(vector3.x), Mathf.Clamp01(vector3.y), Mathf.Clamp01(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Cos(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Cos(vector3.x), Mathf.Cos(vector3.y), Mathf.Cos(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Exp(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Exp(vector3.x), Mathf.Exp(vector3.y),  Mathf.Exp(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Floor(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Floor(vector3.x), Mathf.Floor(vector3.y), Mathf.Floor(vector3.y))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Log10(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Log10(vector3.x), Mathf.Log10(vector3.y), Mathf.Log10(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Max(UnityEngine.Vector3)">
+            <summary>
+             Mathf.Max(Mathf.Max(vector3.x, vector3.y), vector3.z)
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Min(UnityEngine.Vector3)">
+            <summary>
+             Mathf.Min(Mathf.Min(vector3.x, vector3.y), vector3.z)
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Round(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Round(vector3.x), Mathf.Round(vector3.y), Mathf.Round(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Sign(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Sign(vector3.x), Mathf.Sign(vector3.y), Mathf.Sign(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Sin(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Sin(vector3.x), ((byte)Mathf.Sin(vector3.y)), Mathf.Sin(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Sqrt(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Sqrt(vector3.x), Mathf.Sqrt(vector3.y), Mathf.Sqrt(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.Tan(UnityEngine.Vector3)">
+            <summary>
+             Vector3(Mathf.Tan(vector3.x), Mathf.Tan(vector3.y), Mathf.Tan(vector3.z))
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.ConvertToColor(UnityEngine.Vector3)">
+            <summary>
+             Color(vector3.x, vector3.y, vector3.z, 1);
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector3Extensions.ConvertToPositiveRotation(UnityEngine.Vector3)">
+            <summary>
+            Returns a Vector3 that is of an equivalent euler rotation but that has all positive values and all values less than 360.
+            </summary>
+            <param name="vector3"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.AverageValues(UnityEngine.Vector4)">
+            <summary>
+             (v.x + v.y + v.z + v.w) / 4.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.SumValues(UnityEngine.Vector4)">
+            <summary>
+             v.x + v.y + v.z + v.w.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.MultiplyValues(UnityEngine.Vector4)">
+            <summary>
+              v.x * v.y * v.z * v.w.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.DivideValues(UnityEngine.Vector4)">
+            <summary>
+              v.x / v.y / v.z / v.w.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.SubtractValues(UnityEngine.Vector4)">
+            <summary>
+              v.x - v.y - v.z - v.w.
+            </summary>
+            <param name="v"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.AddToMe(UnityEngine.Vector4,UnityEngine.Vector4)">
+            <summary>
+             Vector4(v1.x + v2.x, v1.y + v2.y, v1.z + v2.z, v1.w + v2.w).
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.SubtractFromMe(UnityEngine.Vector4,UnityEngine.Vector4)">
+            <summary>
+             Vector4(v1.x - v2.x, v1.y - v2.y, v1.z - v2.z, v1.w - v2.w).
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.MultiplyMe(UnityEngine.Vector4,UnityEngine.Vector4)">
+            <summary>
+             Vector4(v1.x * v2.x, v1.y * v2.y, v1.z * v2.z, v1.w * v2.w).
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.DivideIntoMe(UnityEngine.Vector4,UnityEngine.Vector4)">
+            <summary>
+             Vector4(v1.x / v2.x, v1.y / v2.y, v1.z / v2.z, v1.w / v2.w).
+            </summary>
+            <param name="v1"></param>
+            <param name="v2"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Abs(UnityEngine.Vector4)">
+            <summary>
+              Vector4(Mathf.Abs(vector4.x), Mathf.Abs(vector4.y), Mathf.Abs(vector4.z), Mathf.Abs(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Acos(UnityEngine.Vector4)">
+            <summary>
+            Vector4(Mathf.Acos(vector4.x), Mathf.Acos(vector4.y), Mathf.Acos(vector4.z), Mathf.Acos(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Asin(UnityEngine.Vector4)">
+            <summary>
+             Vector4(Mathf.Asin(vector4.x), Mathf.Asin(vector4.y), Mathf.Asin(vector4.z), Mathf.Asin(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Atan(UnityEngine.Vector4)">
+            <summary>
+            Vector4(Mathf.Atan(vector4.x), Mathf.Atan(vector4.y), Mathf.Atan(vector4.z), Mathf.Atan(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Ceil(UnityEngine.Vector4)">
+            <summary>
+            Vector4(Mathf.Ceil(vector4.x), Mathf.Ceil(vector4.y),  Mathf.Ceil(vector4.z), Mathf.Ceil(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Clamp01(UnityEngine.Vector4)">
+            <summary>
+            Vector4(Mathf.Clamp01(vector4.x), Mathf.Clamp01(vector4.y), Mathf.Clamp01(vector4.z), Mathf.Clamp01(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Cos(UnityEngine.Vector4)">
+            <summary>
+             Vector4(Mathf.Cos(vector4.x), Mathf.Cos(vector4.y), Mathf.Cos(vector4.z), Mathf.Cos(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Exp(UnityEngine.Vector4)">
+            <summary>
+             Vector4(Mathf.Exp(vector4.x), Mathf.Exp(vector4.y),  Mathf.Exp(vector4.z), Mathf.Exp(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Floor(UnityEngine.Vector4)">
+            <summary>
+             Vector4(Mathf.Floor(vector4.x), Mathf.Floor(vector4.y), Mathf.Floor(vector4.y), Mathf.Floor(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Log10(UnityEngine.Vector4)">
+            <summary>
+             Return new Vector4(Mathf.Log10(vector4.x), Mathf.Log10(vector4.y), Mathf.Log10(vector4.z), Mathf.Log10(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Max(UnityEngine.Vector4)">
+            <summary>
+             Mathf.Max(Mathf.Max(Mathf.Max(vector4.x, vector4.y), vector4.z), vector4.w).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Min(UnityEngine.Vector4)">
+            <summary>
+             Mathf.Min(Mathf.Min(Mathf.Min(vector4.x, vector4.y), vector4.z), vector4.w).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Round(UnityEngine.Vector4)">
+            <summary>
+            Vector4(Mathf.Round(vector4.x), Mathf.Round(vector4.y), Mathf.Round(vector4.z), Mathf.Round(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Sign(UnityEngine.Vector4)">
+            <summary>
+            Vector4(Mathf.Sign(vector4.x), Mathf.Sign(vector4.y), Mathf.Sign(vector4.z), Mathf.Sign(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Sin(UnityEngine.Vector4)">
+            <summary>
+             Vector4(Mathf.Sin(vector4.x), (Mathf.Sin(vector4.y)), Mathf.Sin(vector4.z), Mathf.Sin(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Sqrt(UnityEngine.Vector4)">
+            <summary>
+             Vector4(Mathf.Sqrt(vector4.x), Mathf.Sqrt(vector4.y), Mathf.Sqrt(vector4.z), Mathf.Sqrt(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.Tan(UnityEngine.Vector4)">
+            <summary>
+             Vector4(Mathf.Tan(vector4.x), Mathf.Tan(vector4.y), Mathf.Tan(vector4.z), Mathf.Tan(vector4.w)).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.ConvertToColor(UnityEngine.Vector4)">
+            <summary>
+             Color(vector4.x, vector4.y, vector4.z, vector4.w).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+        <member name="M:ProTools.Extensions.Vector4Extensions.ConvertToQuaternion(UnityEngine.Vector4)">
+            <summary>
+            Quaternion(vector4.x, vector4.y, vector4.z, vector4.w).
+            </summary>
+            <param name="vector4"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
